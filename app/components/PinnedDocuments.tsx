@@ -82,8 +82,9 @@ function PinnedDocuments({
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        delay: 100,
-        tolerance: 5,
+        // Activate on movement rather than on hold, so that a click held for
+        // a moment still navigates instead of starting a drag.
+        distance: 8,
       },
     }),
     useSensor(KeyboardSensor, {
